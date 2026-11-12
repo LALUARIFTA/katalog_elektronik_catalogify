@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogify - Katalog Elektronik Interaktif</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    
+    
+<link rel="stylesheet" href="assets/css/output.css">
+</head>
+<body class="bg-brand-bg min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-6 font-sans text-brand-dark antialiased select-none">
+
+    <!-- MAIN TABLET CONTAINER (STRICT UNIFORM DIMENSIONS ACROSS ALL MENUS) -->
+    <div class="w-full max-w-[1280px] h-[92vh] max-h-[850px] min-h-[680px] bg-brand-frame rounded-[36px] p-3 sm:p-4 md:p-5 brutalist-border shadow-2xl flex flex-col justify-between overflow-hidden relative">
+        
+        <!-- INNER CONTAINER (SIDEBAR + CONTENT PANELS) -->
+        <div class="w-full h-full flex flex-row items-stretch gap-3 sm:gap-4 overflow-hidden relative">
+            
+            <!-- LEFT VERTICAL SIDEBAR -->
+            <aside class="w-14 sm:w-16 md:w-20 bg-brand-frame flex flex-col items-center justify-between py-3 sm:py-4 shrink-0 relative z-20">
+                <!-- Top Brand Icon -->
+                <div class="flex flex-col items-center gap-6 w-full">
+                    <div class="w-10 h-10 rounded-xl bg-brand-yellow flex items-center justify-center brutalist-border shadow-sm cursor-pointer hover:scale-105 transition-transform" onclick="switchMenu(1)">
+                        <i class="fa-solid fa-shapes text-brand-dark text-lg"></i>
+                    </div>
+
+                    <!-- Sidebar Navigation Icons -->
+                    <nav class="flex flex-col items-center gap-3 w-full relative" id="sidebar-nav">
+                        <!-- Animated Sliding Active Highlight Pill -->
+                        <div id="active-pill-bg" class="absolute w-10 sm:w-11 md:w-12 h-10 sm:h-11 md:h-12 bg-brand-yellowActive rounded-xl brutalist-border transition-all duration-300 ease-out -z-0"></div>
+
+                        <!-- 0. Overview -->
+                        <button onclick="switchMenu(0)" class="nav-btn has-tooltip z-10 w-10 sm:w-11 md:w-12 h-10 sm:h-11 md:h-12 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors relative" data-index="0">
+                            <i class="fa-solid fa-grip text-base sm:text-lg"></i>
+                            <span class="tooltip-box absolute left-full ml-3 px-3 py-1.5 bg-brand-dark text-white text-xs font-semibold rounded-lg shadow-lg whitespace-nowrap border border-gray-700 z-50">01. Overview</span>
+                        </button>
+
+                        <!-- 1. Katalog Utama (Default Active) -->
+                        <button onclick="switchMenu(1)" class="nav-btn has-tooltip z-10 w-10 sm:w-11 md:w-12 h-10 sm:h-11 md:h-12 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors relative" data-index="1">
+                            <i class="fa-solid fa-folder-open text-base sm:text-lg"></i>
+                            <span class="tooltip-box absolute left-full ml-3 px-3 py-1.5 bg-brand-dark text-white text-xs font-semibold rounded-lg shadow-lg whitespace-nowrap border border-gray-700 z-50">02. Katalog Utama</span>
+                        </button>
+
+                        <!-- 2. Promo & Bundling -->
+                        <button onclick="switchMenu(2)" class="nav-btn has-tooltip z-10 w-10 sm:w-11 md:w-12 h-10 sm:h-11 md:h-12 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors relative" data-index="2">
+                            <i class="fa-solid fa-pen-to-square text-base sm:text-lg"></i>
+                            <span class="tooltip-box absolute left-full ml-3 px-3 py-1.5 bg-brand-dark text-white text-xs font-semibold rounded-lg shadow-lg whitespace-nowrap border border-gray-700 z-50">03. Promo & Bundling</span>
+                        </button>
+
+                        <!-- 3. Komparasi Spesifikasi -->
+                        <button onclick="switchMenu(3)" class="nav-btn has-tooltip z-10 w-10 sm:w-11 md:w-12 h-10 sm:h-11 md:h-12 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors relative" data-index="3">
+                            <i class="fa-solid fa-square-check text-base sm:text-lg"></i>
+                            <span class="tooltip-box absolute left-full ml-3 px-3 py-1.5 bg-brand-dark text-white text-xs font-semibold rounded-lg shadow-lg whitespace-nowrap border border-gray-700 z-50">04. Komparasi Specs</span>
+                        </button>
+
+                        <!-- 4. Eksplorasi Katalog Penuh -->
+                        <button onclick="switchMenu(4)" class="nav-btn has-tooltip z-10 w-10 sm:w-11 md:w-12 h-10 sm:h-11 md:h-12 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors relative" data-index="4">
+                            <i class="fa-solid fa-border-all text-base sm:text-lg"></i>
+                            <span class="tooltip-box absolute left-full ml-3 px-3 py-1.5 bg-brand-dark text-white text-xs font-semibold rounded-lg shadow-lg whitespace-nowrap border border-gray-700 z-50">05. Semua Katalog</span>
+                        </button>
+
+                        <!-- 5. Tersimpan & Quotation -->
+                        <button onclick="switchMenu(5)" class="nav-btn has-tooltip z-10 w-10 sm:w-11 md:w-12 h-10 sm:h-11 md:h-12 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors relative" data-index="5">
+                            <i class="fa-solid fa-bookmark text-base sm:text-lg"></i>
+                            <span class="tooltip-box absolute left-full ml-3 px-3 py-1.5 bg-brand-dark text-white text-xs font-semibold rounded-lg shadow-lg whitespace-nowrap border border-gray-700 z-50">06. Bookmark & Estimasi</span>
+                        </button>
+
+                        <!-- 6. Layanan Teknis & Garansi -->
+                        <button onclick="switchMenu(6)" class="nav-btn has-tooltip z-10 w-10 sm:w-11 md:w-12 h-10 sm:h-11 md:h-12 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors relative" data-index="6">
+                            <i class="fa-solid fa-headset text-base sm:text-lg"></i>
+                            <span class="tooltip-box absolute left-full ml-3 px-3 py-1.5 bg-brand-dark text-white text-xs font-semibold rounded-lg shadow-lg whitespace-nowrap border border-gray-700 z-50">07. Bantuan & Garansi</span>
+                        </button>
+
+                        <!-- 7. Pengaturan -->
+                        <button onclick="switchMenu(7)" class="nav-btn has-tooltip z-10 w-10 sm:w-11 md:w-12 h-10 sm:h-11 md:h-12 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors relative" data-index="7">
+                            <i class="fa-solid fa-gear text-base sm:text-lg"></i>
+                            <span class="tooltip-box absolute left-full ml-3 px-3 py-1.5 bg-brand-dark text-white text-xs font-semibold rounded-lg shadow-lg whitespace-nowrap border border-gray-700 z-50">08. Pengaturan System</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Bottom Logout/Exit Icon -->
+                <button onclick="openLogoutModal()" class="has-tooltip w-10 sm:w-11 md:w-12 h-10 sm:h-11 md:h-12 rounded-xl flex items-center justify-center text-gray-400 hover:text-red-400 hover:bg-gray-800 transition-all relative">
+                    <i class="fa-solid fa-right-from-bracket text-base sm:text-lg"></i>
+                    <span class="tooltip-box absolute left-full ml-3 px-3 py-1.5 bg-brand-dark text-white text-xs font-semibold rounded-lg shadow-lg whitespace-nowrap border border-gray-700 z-50">Keluar / Sesi</span>
+                </button>
+            </aside>
+
+            <!-- RIGHT INNER WHITE CONTENT PANEL (PINNED HEADER + SCROLLABLE BODY VIEWPORT) -->
+            <main class="flex-1 bg-white rounded-[26px] p-4 sm:p-6 md:p-7 flex flex-col h-full min-h-0 overflow-hidden relative brutalist-border shadow-md">
+                
+                <!-- TOP HEADER (PINNED - STAYS FIXED ACROSS ALL MENUS) -->
+                <header class="w-full flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-gray-200 shrink-0">
+                    <!-- Left Welcome Title -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs sm:text-sm md:text-base font-semibold text-gray-500">Welcome to</span>
+                        <span class="text-base sm:text-lg md:text-xl font-bold font-display text-brand-coral tracking-wide">Catalogify</span>
+                    </div>
+
+                    <!-- Middle & Right Controls -->
+                    <div class="flex items-center gap-3 sm:gap-4 flex-wrap sm:flex-nowrap">
+                        <!-- Search Bar with Inner Search Button -->
+                        <div class="relative w-44 sm:w-64 md:w-72">
+                            <input type="text" id="global-search" onkeyup="handleGlobalSearch(event)" placeholder="Search catalog, specs..." class="w-full pl-4 pr-10 py-1.5 sm:py-2 text-xs sm:text-sm bg-white rounded-full brutalist-border focus:outline-none focus:ring-2 focus:ring-brand-coral transition-all">
+                            <button onclick="triggerSearch()" class="absolute right-1 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 bg-brand-coral hover:bg-brand-coralHover text-white rounded-full flex items-center justify-center transition-colors brutalist-border">
+                                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Notification Dropdown Toggle -->
+                        <div class="relative">
+                            <button onclick="toggleNotifications()" class="w-8 sm:w-10 h-8 sm:h-10 rounded-full bg-white brutalist-border flex items-center justify-center text-gray-700 hover:bg-gray-100 transition-colors relative">
+                                <i class="fa-regular fa-bell text-xs sm:text-sm"></i>
+                                <span class="absolute top-0 right-0 w-2 sm:w-2.5 h-2 sm:h-2.5 bg-brand-coral rounded-full ring-2 ring-white"></span>
+                            </button>
+
+                            <!-- Notification Popover Box -->
+                            <div id="notif-popover" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl brutalist-border shadow-xl p-4 z-50 animate-fadeIn">
+                                <div class="flex items-center justify-between pb-2 mb-2 border-b border-gray-100">
+                                    <h4 class="font-bold text-xs sm:text-sm text-brand-dark">Notifikasi Katalog</h4>
+                                    <span class="text-[10px] font-semibold bg-brand-yellow px-2 py-0.5 rounded-full brutalist-border">3 Baru</span>
+                                </div>
+                                <div class="space-y-2 text-xs">
+                                    <div class="p-2 bg-amber-50 rounded-xl border border-amber-200 flex items-start gap-2">
+                                        <i class="fa-solid fa-fire text-amber-500 mt-0.5"></i>
+                                        <div>
+                                            <p class="font-bold text-gray-800">Flash Deal Aktif!</p>
+                                            <p class="text-gray-600 text-[11px]">Diskon hingga 35% untuk seri Macbook Studio.</p>
+                                        </div>
+                                    </div>
+                                    <div class="p-2 bg-blue-50 rounded-xl border border-blue-200 flex items-start gap-2">
+                                        <i class="fa-solid fa-arrows-rotate text-blue-500 mt-0.5"></i>
+                                        <div>
+                                            <p class="font-bold text-gray-800">Pembaruan Stok</p>
+                                            <p class="text-gray-600 text-[11px]">Sony WH-1000XM5 telah masuk 10 unit tambahan.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Profile Pill -->
+                        <div class="flex items-center gap-2 bg-white rounded-full px-2 sm:px-3 py-1 brutalist-border hover:bg-gray-50 cursor-pointer transition-colors" onclick="switchMenu(7)">
+                            <img src="https://i.pravatar.cc/100?img=32" alt="User Profile" class="w-6 sm:w-8 h-6 sm:h-8 rounded-full object-cover brutalist-border">
+                            <div class="text-left hidden xs:block">
+                                <div class="text-xs font-bold text-brand-dark leading-tight">Kacie Velasquez</div>
+                                <div class="text-[10px] text-gray-500 font-medium leading-none">@k_velasquez</div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- DYNAMIC CONTENT VIEWPORT (SCROLLABLE & UNIFORM SIZE) -->
+                <div id="main-viewport" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-1 custom-scrollbar">
+                    <!-- Dynamic Menu Content will be injected here via JavaScript -->
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL SLIDE-OVER / MODAL -->
+    <div id="product-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white w-full max-w-2xl rounded-3xl brutalist-border shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto custom-scrollbar transform scale-95 transition-transform duration-300" id="product-modal-card">
+            <!-- Modal Close Button -->
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 brutalist-border flex items-center justify-center text-gray-700 hover:bg-red-500 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content">
+                <!-- Modal Dynamic Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGOUT / SESSION SUMMARY MODAL -->
+    <div id="logout-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-md rounded-3xl brutalist-border p-6 shadow-2xl text-center space-y-4">
+            <div class="w-16 h-16 bg-brand-yellow rounded-2xl brutalist-border flex items-center justify-center mx-auto text-2xl text-brand-dark">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h3 class="text-xl font-bold font-display text-brand-dark">Ringkasan Sesi Katalog</h3>
+            <p class="text-xs text-gray-600">Anda sedang login sebagai <strong class="text-brand-dark">Kacie Velasquez</strong>. Semua bookmark & draf quotation tersimpan otomatis.</p>
+            <div class="p-3 bg-gray-50 rounded-xl brutalist-border text-left text-xs space-y-1">
+                <div class="flex justify-between"><span>Status Sesi:</span><span class="font-bold text-emerald-600">Aktif (Garansi Sync)</span></div>
+                <div class="flex justify-between"><span>Item Tersimpan:</span><span class="font-bold text-brand-dark" id="modal-saved-count">3 Item</span></div>
+                <div class="flex justify-between"><span>Mata Uang Display:</span><span class="font-bold text-brand-dark" id="modal-curr">IDR (Rp)</span></div>
+            </div>
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeLogoutModal()" class="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 text-brand-dark font-bold text-xs rounded-xl brutalist-border transition-colors">Kembali ke Katalog</button>
+                <button onclick="resetAppSession()" class="flex-1 py-2.5 bg-brand-coral hover:bg-brand-coralHover text-white font-bold text-xs rounded-xl brutalist-border transition-colors">Reset Demo Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script defer src="assets/js/utils.js"></script>
+    <script defer src="assets/js/app.js"></script>
+</body>
+</html>

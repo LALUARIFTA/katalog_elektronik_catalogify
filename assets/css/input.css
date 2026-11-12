@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+        /* Custom scrollbar styling inside scrollable content viewport */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F1F5F9;
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        
+        /* Neo-brutalist border utility */
+        .brutalist-border {
+            border: 1.5px solid #222222;
+        }
+        .brutalist-shadow {
+            box-shadow: 3px 3px 0px #222222;
+        }
+
+        /* Menu Viewport Animation Modes */
+        .anim-slide-scale {
+            animation: slideScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideScale {
+            0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .anim-flip-3d {
+            animation: flip3D 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            perspective: 1000px;
+        }
+        @keyframes flip3D {
+            0% { opacity: 0; transform: rotateX(-12deg) translateY(10px); }
+            100% { opacity: 1; transform: rotateX(0deg) translateY(0); }
+        }
+
+        .anim-fade-blur {
+            animation: fadeBlur 0.3s ease-out forwards;
+        }
+        @keyframes fadeBlur {
+            0% { opacity: 0; filter: blur(6px); }
+            100% { opacity: 1; filter: blur(0px); }
+        }
+
+        .anim-elastic {
+            animation: elasticIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes elasticIn {
+            0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Staggered entrance for list items */
+        .stagger-item {
+            opacity: 0;
+            animation: fadeInItem 0.35s ease-out forwards;
+        }
+        @keyframes fadeInItem {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tooltip styling */
+        .tooltip-box {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+            transform: translateX(-6px);
+        }
+        .has-tooltip:hover .tooltip-box {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(0);
+        }
+    

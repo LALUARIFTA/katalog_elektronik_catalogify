@@ -1,0 +1,14 @@
+{
+  "name": "catalogify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template katalog elektronik interaktif statis",
+  "scripts": {
+    "build": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --minify",
+    "dev": "python -m http.server 8080",
+    "test": "node tests/check.cjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
