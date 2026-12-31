@@ -1,6 +1,6 @@
 # Catalogify
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 Template dashboard katalog elektronik statis dengan navigasi katalog, pencarian, bookmark, perbandingan spesifikasi, quotation, cek garansi demo, dan rekomendasi produk.
 
